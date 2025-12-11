@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة عقل — أ. أسامة المحلاوي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Changa:wght@700;800&family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: linear-gradient(135deg, #0a0e21, #151a33);
+      color: #e8f4ff;
+      font-family: 'Changa', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: 
+        radial-gradient(circle at 15% 20%, rgba(255, 42, 109, 0.05) 3px, transparent 4px),
+        radial-gradient(circle at 80% 85%, rgba(5, 217, 232, 0.05) 3px, transparent 4px),
+        radial-gradient(circle at 50% 60%, rgba(50, 255, 126, 0.04) 2px, transparent 3px);
+      z-index: -2;
+    }
+
+    .tube {
+      position: absolute;
+      z-index: -1;
+      opacity: 0.07;
+      animation: floatTube 15s infinite ease-in-out;
+    }
+    #tube1 { top: 10%; right: 10%; font-size: 3rem; }
+    #tube2 { bottom: 15%; left: 5%; font-size: 2.5rem; animation-delay: -3s; }
+    #tube3 { top: 40%; left: 15%; font-size: 2rem; animation-delay: -7s; }
+
+    @keyframes floatTube {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-15px) rotate(2deg); }
+      75% { transform: translateY(10px) rotate(-2deg); }
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 6rem;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .chem-icon {
+      font-size: 4rem;
+      margin: 1rem 0;
+      background: linear-gradient(135deg, #ff2a6d, #05d9e8, #32ff7e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 20px rgba(255,42,109,0.3);
+      animation: pulseIcon 2.5s infinite alternate;
+    }
+
+    @keyframes pulseIcon {
+      0% { transform: scale(1) rotate(0deg); text-shadow: 0 0 10px rgba(255,42,109,0.3); }
+      100% { transform: scale(1.1) rotate(5deg); text-shadow: 0 0 30px rgba(5,217,232,0.6), 0 0 40px rgba(50,255,126,0.4); }
+    }
+
+    .logo {
+      font-size: 3.6rem;
+      font-weight: 900;
+      font-family: 'Orbitron', sans-serif;
+      margin: 1rem 0;
+      background: linear-gradient(90deg, #ff2a6d, #ff4d4d, #ff9933, #05d9e8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      animation: floatLogo 5s ease-in-out infinite;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(3deg); }
+    }
+
+    .tagline {
+      font-size: 1.4rem;
+      margin: 1.5rem 0 2.5rem;
+      color: #a0d8ff;
+      line-height: 1.7;
+      font-weight: 600;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+
+    .input-group {
+      margin: 2.8rem 0;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+      color: #ccf0ff;
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      padding: 1.1rem;
+      font-size: 1.35rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 16px;
+      background: rgba(10, 25, 50, 0.8);
+      color: white;
+      text-align: center;
+      letter-spacing: 4px;
+      outline: none;
+      transition: all 0.4s ease;
+      box-shadow: 
+        0 4px 15px rgba(0,0,0,0.4),
+        inset 0 0 10px rgba(255,42,109,0.1);
+    }
+
+    input:focus {
+      box-shadow: 
+        0 0 0 3px rgba(255,42,109,0.5),
+        0 8px 25px rgba(0,0,0,0.5),
+        inset 0 0 15px rgba(5,217,232,0.2);
+      background: rgba(15, 35, 70, 0.95);
+    }
+
+    .btn {
+      background: linear-gradient(145deg, #ff2a6d, #cc0052);
+      color: white;
+      border: none;
+      padding: 1.3rem 2.2rem;
+      font-size: 1.45rem;
+      font-weight: 800;
+      font-family: 'Changa', sans-serif;
+      border-radius: 60px;
+      cursor: pointer;
+      margin-top: 1.8rem;
+      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.4);
+      transform-style: preserve-3d;
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 1.5px;
+      box-shadow: 
+        0 8px 25px rgba(255, 42, 109, 0.5),
+        0 0 20px rgba(255, 42, 109, 0.2);
+      z-index: 5;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      transition: 0.8s;
+      z-index: -1;
+    }
+
+    .btn:hover {
+      transform: translateY(-6px) rotateX(6deg) scale(1.05);
+      box-shadow: 
+        0 14px 35px rgba(255, 42, 109, 0.7),
+        0 0 30px rgba(5, 217, 232, 0.4);
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn:active {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    .footer {
+      margin-top: 2.5rem;
+      font-size: 1rem;
+      color: #7a9ac9;
+      font-weight: 600;
+    }
+
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 65px;
+      height: 65px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+      z-index: 1000;
+      cursor: pointer;
+      transition: all 0.3s;
+      animation: pulseWA 2s infinite;
+    }
+
+    .whatsapp-btn:hover {
+      transform: scale(1.15) rotate(10deg);
+      box-shadow: 0 0 0 8px rgba(37, 211, 102, 0.3);
+    }
+
+    .wa-icon {
+      font-size: 2.2rem;
+      color: white;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    @keyframes pulseWA {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+      70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    @media (max-width: 480px) {
+      .logo { font-size: 2.8rem; }
+      .tagline { font-size: 1.2rem; }
+      input { padding: 0.95rem; font-size: 1.2rem; }
+      .btn { padding: 1.1rem 1.8rem; font-size: 1.3rem; }
+      .whatsapp-btn { width: 60px; height: 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="tube" id="tube1">🧪</div>
+  <div class="tube" id="tube2">⚗️</div>
+  <div class="tube" id="tube3">🔬</div>
+
+  <div class="container">
+    <div class="chem-icon">🧠</div>
+    <h1 class="logo">عَقْل</h1>
+    <p class="tagline">
+      منصة تعليمية ل <span style="color:#ff4d4d">العلوم</span> و<span style="color:#05d9e8">الكيمياء</span> <span style="color:#32ff7e">مصممة بعقل</span><br>
+      إعداد وتقديم: <strong>أ. أسامة المحلاوي</strong>
+    </p>
+
+    <div class="input-group">
+      <label for="code">أدخل الكود الخاص بك:</label>
+      <input type="text" id="code" maxlength="10" placeholder="مثال: PREP-AB07" autocomplete="off">
+    </div>
+
+    <button id="enterBtn" class="btn">ابدأ الرحلة العلمية الآن</button>
+
+    <p class="footer">
+      ⚡ سارع بالحصول علي كود التسجيل 200 كود مجاني 
+    </p>
+  </div>
+
+  <a href="https://wa.me/201096755229" target="_blank" class="whatsapp-btn">
+    <span class="wa-icon">📱</span>
+  </a>
+
+  <script>
+    // ✅ قائمة الأكواد الحقيقية (200 كود — كما في جدولك)
+    const VALID_CODES = [
+      // === الإعدادي (100 كود) ===
+      'PREP-AB07','PREP-CM12','PREP-DQ19','PREP-EF23','PREP-GH28','PREP-IJ31','PREP-KL36','PREP-MN41','PREP-OP45','PREP-QR50',
+      'PREP-ST54','PREP-UV58','PREP-WX63','PREP-YZ67','PREP-AC72','PREP-BD76','PREP-CE81','PREP-DF85','PREP-EG90','PREP-FH94',
+      'PREP-GI99','PREP-HJ05','PREP-IK11','PREP-JL17','PREP-KM23','PREP-LN29','PREP-MO35','PREP-NP41','PREP-OQ47','PREP-PR53',
+      'PREP-QS59','PREP-RT65','PREP-SU71','PREP-TV77','PREP-KR44','PREP-LT53','PREP-MW61','PREP-NS68','PREP-OP74','PREP-QD79',
+      'PREP-RG82','PREP-SJ86','PREP-TM90','PREP-UP95','PREP-VS01','PREP-WT07','PREP-XU13','PREP-YV19','PREP-ZW25','PREP-AA31',
+      'PREP-BB37','PREP-CC43','PREP-DD49','PREP-EE55','PREP-FF61','PREP-GG67','PREP-HH73','PREP-II79','PREP-JJ85','PREP-KK91',
+      'PREP-LL97','PREP-MM03','PREP-NN09','PREP-OO15','PREP-PP21','PREP-QQ27','PREP-RR33','PREP-SS39','PREP-XF81','PREP-YH88',
+      'PREP-ZJ92','PREP-AV03','PREP-BT09','PREP-CR15','PREP-DP21','PREP-EN27','PREP-FK33','PREP-GL38','PREP-HJ44','PREP-IH50',
+      'PREP-JF56','PREP-KD62','PREP-LB68','PREP-MZ74','PREP-NX80','PREP-OV86','PREP-PT92','PREP-QR98','PREP-RP04','PREP-SN10',
+      'PREP-TL16','PREP-UJ22','PREP-VH28','PREP-WF34','PREP-XD40','PREP-YB46','PREP-ZZ52','PREP-YY58','PREP-XX64','PREP-WW70',
+
+      // === الثانوي (100 كود) ===
+      'SEC-XA11','SEC-YB17','SEC-ZC23','SEC-AD29','SEC-BE35','SEC-CF41','SEC-DG47','SEC-EH53','SEC-FI59','SEC-GJ65',
+      'SEC-HK71','SEC-IL77','SEC-JM83','SEC-KN89','SEC-LO95','SEC-MP01','SEC-NQ07','SEC-OR13','SEC-PS19','SEC-QT25',
+      'SEC-RU31','SEC-SV37','SEC-TW43','SEC-UX49','SEC-VY55','SEC-WZ61','SEC-XA67','SEC-YB73','SEC-ZC79','SEC-AD85',
+      'SEC-BE91','SEC-CF97','SEC-DG03','SEC-EH09','SEC-FI15','SEC-GJ21','SEC-HK27','SEC-IL33','SEC-JM39','SEC-KN45',
+      'SEC-KP45','SEC-LR54','SEC-MT62','SEC-NV70','SEC-OX78','SEC-PZ86','SEC-QA92','SEC-RB98','SEC-SC04','SEC-TD10',
+      'SEC-UE16','SEC-VF22','SEC-WG28','SEC-XH34','SEC-YI40','SEC-ZJ46','SEC-AK52','SEC-BL58','SEC-CM64','SEC-DN70',
+      'SEC-EO76','SEC-FP82','SEC-GQ88','SEC-HR94','SEC-IS00','SEC-JT06','SEC-KU12','SEC-LV18','SEC-MW24','SEC-NX30',
+      'SEC-OY36','SEC-PZ42','SEC-QA48','SEC-RB54','SEC-SC60','SEC-TD66','SEC-UE72','SEC-VF78','SEC-WG84','SEC-XH90',
+      'SEC-YI96','SEC-ZJ02','SEC-AK08','SEC-BL14','SEC-CM20','SEC-DN26','SEC-EO32','SEC-FP38','SEC-GQ44','SEC-HR50',
+      'SEC-IS56','SEC-JT62','SEC-KU68','SEC-LV74','SEC-MW80','SEC-NX86','SEC-OY92','SEC-PZ98','SEC-QA04','SEC-RB10'
+    ];
+
+    function getDeviceFingerprint() {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.font = "20px Orbitron";
+      ctx.fillText('عقل2025', 0, 20);
+      return canvas.toDataURL().substr(-15);
+    }
+
+    function getStage(code) {
+      const u = code.trim().toUpperCase();
+      if (u.startsWith('PREP-')) return 'prep';
+      if (u.startsWith('SEC-')) return 'sec';
+      return null;
+    }
+
+    document.getElementById('enterBtn').addEventListener('click', function() {
+      const raw = document.getElementById('code').value;
+      if (!raw.trim()) return alert('من فضلك أدخل الكود.');
+
+      const code = raw.trim().toUpperCase();
+      
+      // ✅ التحقق من القائمة الكاملة
+      if (!VALID_CODES.includes(code)) {
+        return alert('❌ كود غير صحيح. تحقق من صحته.');
+      }
+
+      const stage = getStage(code);
+      sessionStorage.setItem('userCode', code);
+      sessionStorage.setItem('userStage', stage);
+      sessionStorage.setItem('deviceFP', getDeviceFingerprint());
+
+      const btn = this;
+      btn.disabled = true;
+      btn.textContent = 'جاري التحميل...';
+      btn.style.background = 'linear-gradient(145deg, #666, #333)';
+
+      setTimeout(() => {
+        window.location.href = 'dashboard.html';
+      }, 1000);
+    });
+
+    document.getElementById('code').addEventListener('keypress', e => {
+      if (e.key === 'Enter') document.getElementById('enterBtn').click();
+    });
+  </script>
+
+</body>
+</html>

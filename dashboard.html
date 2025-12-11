@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة الطالب — منصة عقل</title>
+  <link href="https://fonts.googleapis.com/css2?family=Changa:wght@700;800&family=Orbitron:wght@600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: linear-gradient(140deg, #0b1228, #1a2545);
+      color: #d0f0ff;
+      font-family: 'Changa', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 80px;
+    }
+
+    /* ذرات خلفية */
+    .atom-bg {
+      position: absolute;
+      font-size: 1.2rem;
+      opacity: 0.06;
+      z-index: -1;
+      animation: floatAtom 25s infinite linear;
+    }
+    #atom1 { top: 15%; left: 10%; }
+    #atom2 { top: 70%; right: 15%; animation-delay: -5s; }
+    #atom3 { bottom: 20%; left: 30%; animation-delay: -12s; }
+
+    @keyframes floatAtom {
+      0% { transform: translate(0,0) rotate(0deg); }
+      100% { transform: translate(80px, -50px) rotate(360deg); }
+    }
+
+    .header {
+      text-align: center;
+      padding: 2rem 1rem 1.5rem;
+      background: rgba(10, 20, 45, 0.7);
+      border-bottom: 2px solid rgba(255,42,109,0.4);
+      position: relative;
+    }
+
+    .logo {
+      font-size: 2.8rem;
+      font-weight: 900;
+      font-family: 'Orbitron', sans-serif;
+      background: linear-gradient(90deg, #ff2a6d, #05d9e8, #32ff7e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.6rem;
+    }
+
+    .stage-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(255,42,109,0.2), transparent);
+      color: #ff99b0;
+      padding: 0.4rem 1.4rem;
+      border-radius: 30px;
+      font-size: 1.15rem;
+      border: 1px solid rgba(255,42,109,0.4);
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 0 1.4rem;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      margin: 2rem 0 1.5rem;
+      color: #a0e8ff;
+      text-align: center;
+      position: relative;
+      font-weight: 800;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .section-title::after {
+      content: '🧠️';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.8);
+      font-size: 1.4rem;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) scale(0.8); }
+      50% { transform: translateX(-50%) scale(1.1) translateY(-8px); }
+    }
+
+    .grade-card {
+      background: linear-gradient(145deg, rgba(20,30,60,0.8), rgba(10,20,40,0.9));
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin: 1.4rem 0;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.4);
+      border: 1px solid rgba(100, 200, 255, 0.1);
+      box-shadow: 
+        0 6px 20px rgba(0,0,0,0.3),
+        inset 0 0 15px rgba(255,42,109,0.05);
+      transform-style: preserve-3d;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .grade-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,42,109,0.1), transparent 70%);
+      opacity: 0;
+      transition: 0.4s;
+      z-index: -1;
+    }
+
+    .grade-card:hover {
+      transform: translateY(-8px) rotateX(5deg) scale(1.03);
+      box-shadow: 
+        0 12px 30px rgba(0,0,0,0.4),
+        0 0 25px rgba(255,42,109,0.2),
+        inset 0 0 25px rgba(5,217,232,0.15);
+      border-color: rgba(255,100,150,0.5);
+    }
+
+    .grade-card:hover::before {
+      opacity: 1;
+    }
+
+    .grade-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .grade-icon {
+      font-size: 1.4rem;
+    }
+
+    .grade-desc {
+      font-size: 1.05rem;
+      color: #a0c8ff;
+      font-weight: 600;
+    }
+
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.6rem;
+      margin-top: 1.8rem;
+    }
+
+    .lesson-placeholder {
+      background: linear-gradient(150deg, rgba(15,25,55,0.9), rgba(5,15,40,0.95));
+      border-radius: 18px;
+      padding: 2rem 1.2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 
+        0 7px 20px rgba(0,0,0,0.4),
+        inset 0 0 20px rgba(0,0,0,0.3);
+      border: 1px solid rgba(80,150,255,0.2);
+    }
+
+    .molecule {
+      position: absolute;
+      font-size: 2.5rem;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0.3;
+      animation: rotateMol 20s infinite linear;
+    }
+
+    @keyframes rotateMol {
+      0% { transform: translateX(-50%) rotate(0deg); }
+      100% { transform: translateX(-50%) rotate(360deg); }
+    }
+
+    .prep-text {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.5;
+      text-shadow: 0 3px 8px rgba(0,0,0,0.6);
+      margin-top: 1.2rem;
+      font-family: 'Changa', sans-serif;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* تأثير كتابة ثلاثي الأبعاد */
+    .typing-3d {
+      display: inline-block;
+      animation: type3d 4s forwards;
+    }
+
+    @keyframes type3d {
+      0% { opacity: 0; transform: translateZ(-50px) rotateX(-20deg); }
+      40% { opacity: 1; transform: translateZ(0) rotateX(0); }
+      100% { opacity: 1; transform: translateZ(0) rotateX(0); }
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin: 1.8rem auto 1.2rem;
+      padding: 0.8rem 2.2rem;
+      background: linear-gradient(135deg, rgba(255,42,109,0.2), transparent);
+      color: #ff85a0;
+      border: 1px solid rgba(255,42,109,0.5);
+      border-radius: 50px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.4s;
+      letter-spacing: 1px;
+    }
+
+    .back-btn:hover {
+      background: linear-gradient(135deg, rgba(255,42,109,0.4), rgba(5,217,232,0.2));
+      transform: scale(1.08);
+      box-shadow: 0 0 15px rgba(255,42,109,0.4);
+    }
+
+    .lessons-section { display: none; }
+
+    /* 📲 زر واتساب */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 68px;
+      height: 68px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+      z-index: 1000;
+      cursor: pointer;
+      transition: all 0.3s;
+      animation: pulseWA 2s infinite;
+    }
+
+    .wa-icon {
+      font-size: 2.4rem;
+      color: white;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    @keyframes pulseWA {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.8); }
+      70% { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    @media (max-width: 480px) {
+      .logo { font-size: 2.3rem; }
+      .grade-title { font-size: 1.4rem; }
+      .prep-text { font-size: 1.3rem; }
+      .lessons-grid { grid-template-columns: 1fr; }
+      .whatsapp-btn { width: 62px; height: 62px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ذرات في الخلفية -->
+  <div class="atom-bg" id="atom1">⚛️</div>
+  <div class="atom-bg" id="atom2">🧪</div>
+  <div class="atom-bg" id="atom3">🔬</div>
+
+  <div class="header">
+    <div class="logo">عَقْل</div>
+    <div class="stage-tag" id="stageTag">جارٍ التحميل...</div>
+  </div>
+
+  <div class="container">
+    <div id="gradesSection">
+      <h2 class="section-title">اختر صفّك</h2>
+      <div id="gradesList"></div>
+    </div>
+
+    <div id="lessonsSection" class="lessons-section">
+      <button class="back-btn" id="backBtn">← العودة لقائمة الصفوف</button>
+      <h2 class="section-title" id="lessonsTitle">الدروس</h2>
+      <div class="lessons-grid" id="lessonsGrid"></div>
+    </div>
+  </div>
+
+  <!-- 📲 واتساب -->
+  <a href="https://wa.me/201096755229" target="_blank" class="whatsapp-btn">
+    <span class="wa-icon">📱</span>
+  </a>
+
+  <script>
+    const userCode = sessionStorage.getItem('userCode');
+    const userStage = sessionStorage.getItem('userStage');
+    const deviceFP = sessionStorage.getItem('deviceFP');
+
+    if (!userCode || !userStage || !deviceFP) {
+      alert('يجب إدخال كود صالح أولًا.');
+      window.location.href = 'index.html';
+    }
+
+    const curriculum = {
+      prep: [
+        { grade: "الصف الأول الإعدادي", lessons: 10, icon: "🧪" },
+        { grade: "الصف الثاني الإعدادي", lessons: 10, icon: "⚗️" },
+        { grade: "الصف الثالث الإعدادي", lessons: 10, icon: "🔬" }
+      ],
+      sec: [
+        { grade: "الصف الأول الثانوي", lessons: 10, icon: "⚛️" },
+        { grade: "الصف الثاني الثانوي", lessons: 10, icon: "🧬" },
+        { grade: "الصف الثالث الثانوي", lessons: 10, icon: "🔋" }
+      ]
+    };
+
+    const stageNames = { 
+      prep: "المرحلة الإعدادية — علوم", 
+      sec: "المرحلة الثانوية — كيمياء" 
+    };
+    document.getElementById('stageTag').textContent = stageNames[userStage];
+
+    const gradesList = document.getElementById('gradesList');
+    const grades = curriculum[userStage];
+    
+    grades.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'grade-card';
+      card.innerHTML = `
+        <div class="grade-title">
+          <span class="grade-icon">${item.icon}</span>
+          ${item.grade}
+        </div>
+        <div class="grade-desc">عدد الدروس: ${item.lessons} <span style="color:#05d9e8">•</span> محتوى تفاعلي</div>
+      `;
+      card.onclick = () => showLessons(item.grade, item.lessons);
+      gradesList.appendChild(card);
+    });
+
+    function showLessons(grade, count) {
+      document.getElementById('gradesSection').style.display = 'none';
+      document.getElementById('lessonsSection').style.display = 'block';
+      document.getElementById('lessonsTitle').textContent = `دروس ${grade}`;
+
+      const grid = document.getElementById('lessonsGrid');
+      grid.innerHTML = '';
+
+      const molecules = ['H₂O', 'CO₂', 'O₂', 'CH₄', 'NaCl'];
+      for (let i = 1; i <= count; i++) {
+        const mol = molecules[i % molecules.length];
+        const placeholder = document.createElement('div');
+        placeholder.className = 'lesson-placeholder';
+        placeholder.innerHTML = `
+          <div class="molecule">${mol}</div>
+          <div class="typing-3d prep-text">
+            يُجهّز خصيصًا لك،<br>
+            <span style="color:#ff4d4d; font-weight:900">أ. أسامة المحلاوي</span>
+          </div>
+        `;
+        grid.appendChild(placeholder);
+      }
+    }
+
+    document.getElementById('backBtn').onclick = () => {
+      document.getElementById('lessonsSection').style.display = 'none';
+      document.getElementById('gradesSection').style.display = 'block';
+    };
+
+    history.pushState(null, null, location.href);
+    window.onpopstate = () => history.go(1);
+  </script>
+
+</body>
+</html>
